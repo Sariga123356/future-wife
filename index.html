@@ -67,5 +67,117 @@ button {
 .couple {
   font-size:80px;
   margin-top:30px;
-  animation:move 3s infinite 
+  animation:move 3s infinite alternate ease-in-out;
+}
 
+@keyframes move {
+  from {transform:translateX(-10px);}
+  to {transform:translateX(10px);}
+}
+
+.firework {
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:yellow;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {transform:scale(1); opacity:1;}
+  100% {transform:scale(8); opacity:0;}
+}
+
+.church {
+  background: url('https://images.unsplash.com/photo-1504805572947-34fad45aed93');
+  background-size:cover;
+  background-position:center;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="slide active">
+  <h1>Sariga ❤️ Milton</h1>
+  <p>From this moment, my heart belongs to you...</p>
+  <div class="couple">👩🏻‍🦱🤝🏻👨🏻</div>
+  <button class="yes" onclick="nextSlide()">Start</button>
+</div>
+
+<div class="slide">
+  <h2>When I feel insecure about myself,<br> will you remind me how attractive I am to you? 😌</h2>
+  <button class="yes" onclick="nextSlide()">Yes</button>
+  <button class="no" onmouseover="moveNo(this)">No</button>
+</div>
+
+<div class="slide">
+  <h2>Will you protect my heart and never play with my feelings? 💞</h2>
+  <button class="yes" onclick="nextSlide()">Yes</button>
+  <button class="no" onmouseover="moveNo(this)">No</button>
+</div>
+
+<div class="slide">
+  <h2>No matter what happens in life, will you stay by my side? 🤝</h2>
+  <button class="yes" onclick="nextSlide()">YES FOREVER 💍</button>
+  <button class="no" onmouseover="moveNo(this)">No</button>
+</div>
+
+<div class="slide church">
+  <h1>💒 Just Married 💒</h1>
+  <div style="font-size:90px;">👰🏻💐🤵🏻</div>
+  <p style="font-size:18px; max-width:500px; margin:auto;">
+I promise to believe in you even when you doubt yourself.
+This phase will pass, and one day we will look back at this time and feel proud that we didn’t give up.
+Until then, I am here — supporting you, praying for you, and loving you quietly but deeply.
+No matter what happens, my heart chooses you. 💋❤️😘
+  </p>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function nextSlide(){
+  slides[current].classList.remove("active");
+  current++;
+  if(current >= slides.length){
+    showFireworks();
+    return;
+  }
+  slides[current].classList.add("active");
+}
+
+function moveNo(btn){
+  btn.style.top = Math.random()*80 + "%";
+  btn.style.left = Math.random()*80 + "%";
+}
+
+function showFireworks(){
+  for(let i=0;i<20;i++){
+    let fw = document.createElement("div");
+    fw.className="firework";
+    fw.style.top=Math.random()*100+"%";
+    fw.style.left=Math.random()*100+"%";
+    document.body.appendChild(fw);
+  }
+  slides[current-1].classList.add("active");
+  slides[slides.length-1].classList.add("active");
+}
+
+function createHearts(){
+  let heart = document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"%";
+  heart.style.fontSize=Math.random()*20+20+"px";
+  heart.innerHTML="💖";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHearts,500);
+</script>
+
+</body>
+</html>
