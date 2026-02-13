@@ -3,178 +3,203 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sariga ❤️ Milton</title>
+
 <style>
-body {
-  margin:0;
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg,#ff758c,#ff7eb3);
-  overflow:hidden;
-  color:white;
-  text-align:center;
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow:hidden;
 }
 
-.slide {
-  display:none;
-  padding:40px 20px;
-  height:100vh;
-  box-sizing:border-box;
+.slide{
+display:none;
+height:100vh;
+padding:40px 20px;
+box-sizing:border-box;
+position:relative;
 }
 
-.active {
-  display:block;
+.active{display:block;}
+
+button{
+padding:12px 25px;
+margin:15px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
 }
 
-button {
-  padding:12px 25px;
-  margin:10px;
-  border:none;
-  border-radius:30px;
-  font-size:16px;
-  cursor:pointer;
-  transition:0.3s;
+.yes{
+background:white;
+color:#ff4e8a;
 }
 
-.yes {
-  background:white;
-  color:#ff4e8a;
+.no{
+background:black;
+color:white;
+position:absolute;
 }
 
-.no {
-  background:black;
-  color:white;
-  position:absolute;
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
 }
 
-.hearts {
-  position:fixed;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  z-index:-1;
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
 }
 
-.heart {
-  position:absolute;
-  color:pink;
-  animation:float 6s linear infinite;
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
 }
 
-@keyframes float {
-  0% {transform:translateY(100vh) scale(1);}
-  100% {transform:translateY(-10vh) scale(1.5);}
+/* Fireworks */
+.firework{
+position:absolute;
+width:8px;
+height:8px;
+background:yellow;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
 }
 
-.couple {
-  font-size:80px;
-  margin-top:30px;
-  animation:move 3s infinite alternate ease-in-out;
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(10);opacity:0;}
 }
 
-@keyframes move {
-  from {transform:translateX(-10px);}
-  to {transform:translateX(10px);}
+/* Wedding Slide */
+.wedding{
+background:#fff0f5;
+color:#333;
 }
 
-.firework {
-  position:absolute;
-  width:10px;
-  height:10px;
-  background:yellow;
-  border-radius:50%;
-  animation:explode 1s ease-out forwards;
+.couple{
+font-size:120px;
+margin-top:30px;
+animation:walk 3s infinite alternate ease-in-out;
 }
 
-@keyframes explode {
-  0% {transform:scale(1); opacity:1;}
-  100% {transform:scale(8); opacity:0;}
+@keyframes walk{
+from{transform:translateX(-20px);}
+to{transform:translateX(20px);}
 }
 
-.church {
-  background: url('https://images.unsplash.com/photo-1504805572947-34fad45aed93');
-  background-size:cover;
-  background-position:center;
+.promise{
+max-width:700px;
+margin:20px auto;
+font-size:18px;
+line-height:1.6;
 }
 </style>
 </head>
+
 <body>
 
 <div class="hearts" id="hearts"></div>
 
 <div class="slide active">
-  <h1>Sariga ❤️ Milton</h1>
-  <p>From this moment, my heart belongs to you...</p>
-  <div class="couple">👩🏻‍🦱🤝🏻👨🏻</div>
-  <button class="yes" onclick="nextSlide()">Start</button>
+<h1>Sariga ❤️ Milton</h1>
+<p>Answer honestly… no escaping 😌</p>
+<button class="yes" onclick="nextSlide()">Start</button>
 </div>
 
-<div class="slide">
-  <h2>When I feel insecure about myself,<br> will you remind me how attractive I am to you? 😌</h2>
-  <button class="yes" onclick="nextSlide()">Yes</button>
-  <button class="no" onmouseover="moveNo(this)">No</button>
-</div>
+<!-- QUESTIONS -->
 
-<div class="slide">
-  <h2>Will you protect my heart and never play with my feelings? 💞</h2>
-  <button class="yes" onclick="nextSlide()">Yes</button>
-  <button class="no" onmouseover="moveNo(this)">No</button>
-</div>
+<div class="slide"><h2>When I feel insecure about myself, will you remind me how attractive and irresistible I am to you? 😌</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
 
-<div class="slide">
-  <h2>No matter what happens in life, will you stay by my side? 🤝</h2>
-  <button class="yes" onclick="nextSlide()">YES FOREVER 💍</button>
-  <button class="no" onmouseover="moveNo(this)">No</button>
-</div>
+<div class="slide"><h2>Do you promise to hold my hand in public and show the world I am yours?</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
 
-<div class="slide church">
-  <h1>💒 Just Married 💒</h1>
-  <div style="font-size:90px;">👰🏻💐🤵🏻</div>
-  <p style="font-size:18px; max-width:500px; margin:auto;">
+<div class="slide"><h2>As your wife, will I always be the one who drives you crazy with desire and keeps our life exciting and full of heat? 😏</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>When I am upset, will you hug me tight and not let me go? 🤗</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>Will you protect my heart and never play with my feelings?</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>On nights when we crave each other, will you take your time, kiss me deeply, and make our connection exciting and satisfying? 😈💞</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>After marriage, will you still feel that wild attraction for me and keep our nights full of desire? ❤️‍🔥</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>When I need your touch not just for pleasure but for comfort, will you hold me close with patience and care?</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>In every stage of life, will you choose me — emotionally, romantically, and physically — again and again? 💍❤️</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>After we get married, will you make our weekends special — movies, late-night thattukada food, tea and small happy memories? ☕🍿❤️</h2><button class="yes" onclick="nextSlide()">Yes</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<div class="slide"><h2>No matter what situation I face — happiness, struggles, tears, or problems — will you stay by my side? 💞🤝</h2><button class="yes" onclick="finalYes()">YES FOREVER 💍</button><button class="no" onclick="noClicked()" onmouseover="moveNo(this)" ontouchstart="moveNo(this)">No</button></div>
+
+<!-- FINAL SLIDE -->
+
+<div class="slide wedding">
+<h1>Milton… 💍<br>Will You Be Mine Forever? ❤️</h1>
+
+<div class="couple">👰🏻💐🤵🏻</div>
+
+<div class="promise">
 I promise to believe in you even when you doubt yourself.
 This phase will pass, and one day we will look back at this time and feel proud that we didn’t give up.
 Until then, I am here — supporting you, praying for you, and loving you quietly but deeply.
 No matter what happens, my heart chooses you. 💋❤️😘
-  </p>
+</div>
 </div>
 
 <script>
-let slides = document.querySelectorAll(".slide");
-let current = 0;
+let slides=document.querySelectorAll(".slide");
+let current=0;
 
 function nextSlide(){
-  slides[current].classList.remove("active");
-  current++;
-  if(current >= slides.length){
-    showFireworks();
-    return;
-  }
-  slides[current].classList.add("active");
+slides[current].classList.remove("active");
+current++;
+slides[current].classList.add("active");
+}
+
+function finalYes(){
+slides[current].classList.remove("active");
+current++;
+slides[current].classList.add("active");
+showFireworks();
 }
 
 function moveNo(btn){
-  btn.style.top = Math.random()*80 + "%";
-  btn.style.left = Math.random()*80 + "%";
+btn.style.top=Math.random()*70+"%";
+btn.style.left=Math.random()*70+"%";
+}
+
+function noClicked(){
+let cry=document.createElement("div");
+cry.innerHTML="😭 Why are you saying Nooo?";
+cry.style.fontSize="22px";
+cry.style.marginTop="20px";
+slides[current].appendChild(cry);
 }
 
 function showFireworks(){
-  for(let i=0;i<20;i++){
-    let fw = document.createElement("div");
-    fw.className="firework";
-    fw.style.top=Math.random()*100+"%";
-    fw.style.left=Math.random()*100+"%";
-    document.body.appendChild(fw);
-  }
-  slides[current-1].classList.add("active");
-  slides[slides.length-1].classList.add("active");
+for(let i=0;i<40;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.style.top=Math.random()*100+"%";
+fw.style.left=Math.random()*100+"%";
+document.body.appendChild(fw);
+}
 }
 
 function createHearts(){
-  let heart = document.createElement("div");
-  heart.className="heart";
-  heart.style.left=Math.random()*100+"%";
-  heart.style.fontSize=Math.random()*20+20+"px";
-  heart.innerHTML="💖";
-  document.getElementById("hearts").appendChild(heart);
-  setTimeout(()=>heart.remove(),6000);
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=Math.random()*20+20+"px";
+document.getElementById("hearts").appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
 }
 setInterval(createHearts,500);
 </script>
